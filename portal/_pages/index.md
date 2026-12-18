@@ -29,6 +29,7 @@ flowchart LR
 > [!TIP]
 > The retained log is the point: the console shows a denoised tail live, while the full stamped build log stays on disk under `logs\` with its path in DETAILS & STATUS.
 
+![HELIX Electron Build Manager TUI — three-pane dashboard](/assets/img/tui-preview.png)
 ## Actions
 
 | Action | Runs |
@@ -42,5 +43,5 @@ flowchart LR
 ## Where to Start
 
 - **New users:** Read [Getting Started](/user/getting-started/) and [Safety & Signing](/user/safety-and-signing/).
-- **Daily workflows:** Explore [TUI Guide](/user/tui-guide/) and [CLI Reference](/user/cli-reference/).
+- **Daily workflows:** Explore [TUI Guide](/user/tui/) and [CLI Reference](/user/cli-reference/).
 - **Contributors:** See [Architecture](/developer/architecture/) and [Testing & CI](/developer/testing-and-ci/).

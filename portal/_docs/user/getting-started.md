@@ -19,7 +19,7 @@ setx HELIX_CODESIGN_PFX "path\to\cert.pfx"
 setx HELIX_CODESIGN_PASSWORD "********"
 ```
 
-## Launching
+## Launch
 
 ### Option 1: Double-Click Launcher
 

@@ -19,6 +19,7 @@ A local **PowerShell 5.1 & 7+ TUI and CLI** by **HELIX Origin** for building, pa
 
 ---
 
+![HELIX Electron Build Manager TUI — three-pane dashboard](portal/assets/img/tui-preview.png)
 ## Key Features
 
 - **One console for every app:** pick an app (or All apps) and an action — build, package, sign, typecheck, lint, CDP smoke, dev, clean, status.
