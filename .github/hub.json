@@ -2,7 +2,7 @@
   "exclude": true,
   "display_name": "HELIX Electron Build Manager",
   "abbreviation": "HEBM",
-  "category": "Windows Tools",
+  "category": "Developer Tools",
   "fallback_description": "Local three-pane PowerShell TUI + CLI for building, packaging, signing, checking, and testing the HELIX Electron apps (LZ Launcher, NH Reader, R34V Player) with retained build logs and a hidden elevated broker.",
   "featured": false,
   "docs_title": "HELIX Electron Build Manager Docs",

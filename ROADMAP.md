@@ -17,7 +17,7 @@ atom mark in HELIX style + full workflow set + lab `powershell` profile
 CI and `org-projects.json` registration. **Excluded from the org hub
 site** (`"exclude": true` in hub.json) by design — a local operator
 tool, not a hub-listed project; docs site + health categorization
-(`helix-cat-windows`) still apply.
+(`category: "Developer Tools"` in `.github/hub.json`) still apply.
 
 ## Done (recent)
 - Modular flat split (config/status/runner/frame) + this rename/move.
