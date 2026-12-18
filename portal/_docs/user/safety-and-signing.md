@@ -24,3 +24,24 @@ weight: 4
 ## Elevation
 
 Strictly on demand via the hidden broker: press `[E]` once (UAC consent), and later actions run elevated through the broker in this same window — the TUI never relaunches and loses its place, and nothing elevates silently. HEBM remains a native PowerShell script, never a system service, and never modifies UAC policy/registry state.
+
+## How Signing Env Flows
+
+```mermaid
+flowchart LR
+    Env["Your user environment<br/>(setx HELIX_CODESIGN_*)"] --> Bridge["Process-only bridge<br/>(config signing pointer)"]
+    File["Org signing folder<br/>(.env)"] --> Bridge
+    Bridge --> Sign["sign action<br/>(osslsigncode)"]
+    Sign --> Log["Retained build log<br/>(values never printed)"]
+```
+
+Explicit process environment always wins over the file bridge, and neither value is ever written to logs or the console.
+
+## What a Retained Log Looks Like
+
+```text
+logs\helix-build-nh-package-20261217-201500.out.log   (stdout)
+logs\helix-build-nh-package-20261217-201500.err.log   (stderr)
+```
+
+Both paths are shown in DETAILS & STATUS after a run; the console keeps only the denoised tail.

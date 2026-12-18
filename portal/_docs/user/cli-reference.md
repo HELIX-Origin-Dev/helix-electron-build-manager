@@ -38,3 +38,24 @@ Exit code is `0` when the action succeeds, `1` on action failure, `2` on usage e
 ## Release Cutter
 
 `cutreleases.ps1` (config in `config\release.ini`) cuts org releases: ini-driven preflight → annotated tag/push → workflow poll + verify. Supports `-List` (plan view), `-WhatIf` (dry-run), and `-Repo <dir>` (single repo). It never deletes or moves tags.
+
+## More Examples
+
+```powershell
+# Package every app sequentially
+.\app.ps1 -App all -Action package
+
+# Typecheck one app headlessly
+.\app.ps1 -App lz -Action typecheck
+
+# Catalog with search-friendly JSON
+.\app.ps1 -List -Json | ConvertFrom-Json | Select-Object -ExpandProperty apps
+```
+
+## Exit Codes
+
+| Code | Meaning |
+| --- | --- |
+| `0` | Action succeeded |
+| `1` | Action failed (see `[appmanager]` result line / retained log) |
+| `2` | Usage error (missing/invalid `-App`/`-Action` pairing) |

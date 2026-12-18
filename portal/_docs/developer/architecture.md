@@ -24,3 +24,16 @@ weight: 1
 ## Run Model
 
 The TUI run view streams the child `node` process output files into the CONSOLE pane (denoised) while DETAILS tracks progress/elapsed; the same actions run headlessly via `-App`/`-Action` through the shared runner. With the broker active, the whole selection runs in the elevated broker and its result (success, last-result line, output tail) merges back into the parent session.
+
+## Selection-to-Build Flow
+
+```mermaid
+flowchart LR
+    Entry["app.ps1 entry<br/>(TUI loop / CLI dispatch)"] --> Modules["config · status · runner<br/>+ elevation"]
+    Modules --> Resolve["Resolve-App<br/>(catalog + ini)"]
+    Resolve --> Run["Invoke-Selection<br/>(per-target actions)"]
+    Run --> Node["node scripts/...<br/>(child, logs retained)"]
+    Node --> Tail["Denoised tail -> LastOutput<br/>LastResult summary"]
+    Entry -. broker active .-> Broker["Hidden elevated broker<br/>(same runner, elevated)"]
+    Broker --> Run
+```

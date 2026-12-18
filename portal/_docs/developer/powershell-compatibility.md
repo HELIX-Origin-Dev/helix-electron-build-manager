@@ -13,3 +13,9 @@ HEBM targets **Windows PowerShell 5.1 and PowerShell 7+** with zero dependencies
 - **Glyphs:** the canonical trio Theme sets (UTF-8 rounded, OEM block elements, ASCII fallback) with the full field set string-typed, selected by terminal capability detection — never hardcoded.
 - **Native commands:** `$PSNativeCommandUseErrorActionPreference` is disabled under `Stop` so child stderr progress never terminates a lane; exit codes are read explicitly.
 - **Elevation:** `Start-Process -Verb RunAs` via the current process exe (portable-PS7 choice survives elevation). Tests stub `Start-Process` — UAC is never triggered from automated contexts.
+
+## 5.1 Quirks Encountered (and Fixed)
+
+- **Non-ASCII without BOM misreads on 5.1** — scripts with non-ASCII bytes carry a UTF-8 BOM (the org global gate enforces it).
+- **`ConvertFrom-Json` arrays do not enumerate through the pipeline on 5.1** — assign first, then wrap with `@($raw)`.
+- **CRLF breaks naive line parsers** — workflow YAML is LF in the repo.

@@ -21,3 +21,22 @@ Pressing `[E]` on the dashboard starts a resident **hidden elevated worker** (on
 ## Keyboard
 
 - `[Up/Dn]` navigate · `[Enter]` open/run · `[Esc]` back · `[Q]` quit · `[E]` elevate broker (dashboard, when standard)
+
+## Run Flow
+
+```mermaid
+flowchart TD
+    Apps["APPS menu"] --> Actions["ACTIONS menu"]
+    Actions -- "Enter (runs immediately)" --> Run["RUN view"]
+    Run --> Stream["CONSOLE streams<br/>(denoised live)"]
+    Run --> Details["DETAILS progress<br/>(% or elapsed/quiet)"]
+    Stream --> Tail["Tail kept in CONSOLE<br/>Full log retained under logs\"]
+    Details --> Tail
+    Tail --> Back["Back to ACTIONS"]
+```
+
+## Reading a Run
+
+- The upper panes stay static while a run streams — only changed console rows redraw.
+- DETAILS shows a determinate percentage only when the build stream carries one; otherwise it shows elapsed and quiet time. HEBM never invents a percentage.
+- The full stamped log (`logs\helix-build-<app>-<action>-<stamp>.log`) is retained for post-mortem; its path appears in DETAILS & STATUS.

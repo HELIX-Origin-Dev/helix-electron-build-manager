@@ -28,3 +28,12 @@ pwsh -File tests\Run-Tests.ps1 -Filter Elevation  # one suite
 ## CI
 
 CI is a thin caller into the org test gate (`helix-test-lab` `powershell` profile), which runs the suite under both Windows PowerShell 5.1 and PowerShell 7 plus a headless smoke (`app.ps1 -List -Json`).
+
+## Suite Map
+
+| Suite | Covers |
+| --- | --- |
+| 01 AST/compat | Parse + PS 5.1-only syntax on every script (first, always) |
+| 02 Glyphs | Canonical Theme field set + frame keys |
+| 03 FrameHelpers | Inset/truncation/wrap/denoise/progress pure helpers |
+| 04 Elevation | Admin check, relaunch capture, hidden worker + resident broker (stubbed) |
