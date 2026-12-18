@@ -1,0 +1,23 @@
+---
+title: "TUI Guide"
+description: "Apps menu, actions menu, streaming run view, retained logs, and the hidden elevated broker."
+slug: "user/tui-guide"
+category: "User"
+weight: 2
+---
+
+The TUI uses the standard three-pane design: framed title bar, an **APPS**/**ACTIONS** list pane beside **DETAILS & STATUS**, a wide **CONSOLE** pane, and a framed hint bar. Frames draw once per view; navigation rewrites only changed interior rows, and the layout fits your terminal as-is (never auto-maximized).
+
+## Flow
+
+1. **Apps** — pick LZ Launcher, NH Reader, R34V Player, or **All apps**. DETAILS shows per-app status and the tool environment.
+1. **Actions** — pick build, package, sign, typecheck, lint, cdp, dev, clean, or status. **Enter runs immediately** — selection is the choice.
+1. **Run** — output streams into the CONSOLE pane (denoised live; full stamped log retained under `logs\`, path shown in DETAILS). Progress appears in DETAILS when the stream carries it; otherwise elapsed/quiet time is shown honestly — never a fake percentage.
+
+## Elevation Broker
+
+Pressing `[E]` on the dashboard starts a resident **hidden elevated worker** (one UAC consent): the console minimizes/hides itself, and later actions pipe through it in this same window — the TUI never relaunches and loses its place. The title badge shows `WORKER` while it is active. Quitting the TUI stops the broker.
+
+## Keyboard
+
+- `[Up/Dn]` navigate · `[Enter]` open/run · `[Esc]` back · `[Q]` quit · `[E]` elevate broker (dashboard, when standard)
