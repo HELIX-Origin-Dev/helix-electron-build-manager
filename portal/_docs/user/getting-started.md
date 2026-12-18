@@ -63,9 +63,9 @@ Typical catalog output:
 ```text
 HELIX Electron Build Manager — catalog
 
-  app lz    LZ Launcher [lz-launcher] v0.8.3
-  app nh    NH Reader [nh-reader] v0.6.2
-  app r34v  R34V Player [r34v-player] v0.5.2
+  app lz    LZ Launcher [lz-launcher] v0.8.4
+  app nh    NH Reader [nh-reader] v0.6.3
+  app r34v  R34V Player [r34v-player] v0.5.3
 ```
 
 ## Where Things Live
