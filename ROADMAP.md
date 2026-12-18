@@ -7,6 +7,18 @@ progress bar, content-only redraws, maximize-settle gating), CLI lanes,
 signing bridge fix. Renamed to one-word `appmanager.*` and moved to
 `D:\Tools\HELIX Electron Build Manager` on 2026-12-17. Details in HANDOFF.md.
 
+## Org adoption (done 2026-12-17)
+Adopted as official org project **HELIX Electron Build Manager (HEBM)**
+at `repos\helix-electron-build-manager` (GitHub
+`HELIX-Origin-Dev/helix-electron-build-manager`, v0.1.0 published):
+standard repo set + portal docs site (detailed user/developer pages,
+mermaid flows, codeblocks) + targeted branding kit with a new Electron
+atom mark in HELIX style + full workflow set + lab `powershell` profile
+CI and `org-projects.json` registration. **Excluded from the org hub
+site** (`"exclude": true` in hub.json) by design — a local operator
+tool, not a hub-listed project; docs site + health categorization
+(`helix-cat-windows`) still apply.
+
 ## Done (recent)
 - Modular flat split (config/status/runner/frame) + this rename/move.
 - Content-only diff rendering; pane padding; outer alignment.
